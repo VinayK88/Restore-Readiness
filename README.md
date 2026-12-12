@@ -1,10 +1,10 @@
 # Restore Readiness
 
-[![Python checks](https://github.com/VinayK88/Restore-Readiness/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/VinayK88/Restore-Readiness/actions/workflows/tests.yml) &nbsp; **Python 3.11+** · Standard library · Offline · Read-only
+[![Python checks](https://github.com/VinayK88/Restore-Readiness/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/VinayK88/Restore-Readiness/actions/workflows/tests.yml) &nbsp; **Python 3.11+** · Offline CLI · Optional FastAPI service
 
 Test whether a service can meet its recovery deadline when it must wait for other systems to come back online.
 
-[Quick start](#quick-start) · [Dashboard](#interactive-dashboard) · [Benchmark](#synthetic-benchmark) · [Your data](#use-your-own-data) · [Reference](#technical-reference)
+[Quick start](#quick-start) · [Dashboard](#interactive-dashboard) · [Benchmark](#synthetic-benchmark) · [Your data](#use-your-own-data) · [API + ML](#api-and-forecasting) · [Reference](#technical-reference)
 
 ![Identity and booking restore in parallel. Booking finishes at minute 25, then check-in takes 30 minutes and finishes 10 minutes late.](case-map.svg)
 
@@ -79,6 +79,24 @@ python3 benchmark.py experiment.json --format html > evaluation.html
 Edit `experiment.json` to change the data or assumptions, then rerun the last two commands. Open `evaluation.html` to filter the evidence.
 
 </details>
+
+## API and forecasting
+
+[![Service verification](https://github.com/VinayK88/Restore-Readiness/actions/workflows/service.yml/badge.svg?branch=main)](https://github.com/VinayK88/Restore-Readiness/actions/workflows/service.yml) · [Run with Docker](OPERATIONS.md) · [Example request](example.json) · [Model card](MODEL.md)
+
+**Will a scheduled recovery drill exceed its time objective or fail?** The optional forecasting experiment ranks cases for review. The operational analysis still uses the explicit rules and assumptions described above.
+
+| Synthetic time split | Result |
+| --- | ---: |
+| Training rows available before cutoff | 479 |
+| Held-out records | 120 |
+| Constant baseline Brier score | 0.2311 |
+| Logistic model Brier score | 0.1681 |
+| Positive outcomes among the top 24 | 18 |
+
+Lower Brier scores indicate smaller squared probability errors. The simulation generates outcomes from the input features. These results test the evaluation pipeline and cannot establish performance on real records.
+
+The local service accepts **AWS Backup inventory joined to recovery drills** in a prepared JSON format. It returns the case evidence and keeps aggregate history in PostgreSQL or SQLite. It requires no access to a live vendor account.
 
 ## Use your own data
 

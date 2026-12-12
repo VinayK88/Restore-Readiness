@@ -1,0 +1,62 @@
+{
+  "target": "Will a scheduled recovery drill exceed its time objective or fail?",
+  "cutoff": "2025-04-25",
+  "trained": 479,
+  "excluded": 1,
+  "tested": 120,
+  "base_brier": 0.2311,
+  "model_brier": 0.1681,
+  "test_rate": 0.35,
+  "review_budget": 24,
+  "positives_found": 18,
+  "precision": 0.75,
+  "calibration": [
+    {
+      "count": 55,
+      "predicted": 0.0877,
+      "observed": 0.1455
+    },
+    {
+      "count": 27,
+      "predicted": 0.2926,
+      "observed": 0.3333
+    },
+    {
+      "count": 16,
+      "predicted": 0.4869,
+      "observed": 0.5
+    },
+    {
+      "count": 18,
+      "predicted": 0.6755,
+      "observed": 0.7778
+    },
+    {
+      "count": 4,
+      "predicted": 0.8208,
+      "observed": 0.75
+    }
+  ],
+  "model": {
+    "mean": [
+      71.3945720250522,
+      3.8789144050104385,
+      58.37160751565762,
+      2.0417536534446765
+    ],
+    "scale": [
+      40.87376630807631,
+      2.5826533246215444,
+      35.190678148088665,
+      1.4106402453265987
+    ],
+    "weights": [
+      -1.3254710560260805,
+      1.1102341866512724,
+      0.5978570641279077,
+      0.15091806521153803,
+      0.9628523987982798
+    ],
+    "prevalence": 0.29018789144050106
+  }
+}
