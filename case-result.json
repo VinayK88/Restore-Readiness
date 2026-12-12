@@ -1,0 +1,35 @@
+{
+  "as_of": "2026-12-01T12:00:00+00:00",
+  "metrics": {
+    "Isolated miss %": 0.0,
+    "Dependency miss %": 33.33,
+    "Modeled services": 3,
+    "Blocked services": 0
+  },
+  "trials": 1,
+  "evidence": [
+    {
+      "service": "booking",
+      "direct_misses": 0,
+      "chain_misses": 0,
+      "p95_minutes": 25.0,
+      "last_prerequisite_counts": {}
+    },
+    {
+      "service": "check-in",
+      "direct_misses": 0,
+      "chain_misses": 1,
+      "p95_minutes": 55.0,
+      "last_prerequisite_counts": {
+        "booking": 1
+      }
+    },
+    {
+      "service": "identity",
+      "direct_misses": 0,
+      "chain_misses": 0,
+      "p95_minutes": 20.0,
+      "last_prerequisite_counts": {}
+    }
+  ]
+}

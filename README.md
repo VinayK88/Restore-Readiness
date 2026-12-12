@@ -6,6 +6,38 @@ Estimate which services lose recovery headroom when restoration starts late.
 
 [Dashboard build and tests](https://github.com/VinayK88/Restore-Readiness/actions/workflows/tests.yml) · [Analysis](studio.py) · [Scenario tests](test_studio.py) · [CSV format](sample.csv)
 
+## Field example · Check-in service recovery
+
+The check-in API passes its isolated drill. Can the team meet its 45-minute objective when identity and booking services must recover first?
+
+Identity and booking restore in parallel. Check-in starts after the slower prerequisite at minute 25 and completes at **55 minutes**, ten minutes beyond its target. This deterministic exercise turns random variation off.
+
+**Operational decision**  
+The continuity lead schedules an integrated drill. Test whether check-in can complete its own restore in 20 minutes or less. Keep the objective open until a timed drill verifies the complete service path. This simulation performs no restore.
+
+**Try the fictional airline case**
+
+```sh
+python3 case_study.py --html > case-report.html
+```
+
+[Input CSV](case.csv) · [Policy and cutoff](case.json) · [Expected evidence](case-result.json) · [Decision test](test_case.py)
+
+<details>
+<summary>Using an operational export</summary>
+
+Join restore drill records with service objectives and latest successful backup timestamps. Map prerequisite service IDs from the dependency register. Use active restore durations that exclude waiting for prerequisites to avoid double counting.
+
+Match the example headers and update the policy cutoff to the export time. Keep sensitive files outside this repository. Run locally with Python 3.11 or later.
+
+```sh
+python3 case_study.py --csv /path/to/export.csv --policy /path/to/policy.json > /path/to/result.json
+```
+
+The sample snapshot is December 1, 2026 at 12:00 UTC. This is a read-only exercise with fictional records. The script does not connect to enterprise systems or apply changes.
+
+</details>
+
 ## Dependency-aware recovery under shared disruption
 
 Among **117 modeled services**, isolated restore times miss their deadlines in **36.00%** of service-trials. With prerequisite waits, the same draws miss **68.08%**. Another **27 services** have failed or blocked evidence.

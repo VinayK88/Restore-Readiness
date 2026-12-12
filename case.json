@@ -1,0 +1,14 @@
+{
+  "as_of": "2026-12-01T12:00:00Z",
+  "dependencies": {
+    "check-in": [
+      "identity",
+      "booking"
+    ]
+  },
+  "trials": 1,
+  "seed": 8,
+  "shock_probability": 0,
+  "shock_minutes": 0,
+  "duration_sigma": 0
+}

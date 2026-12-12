@@ -1,0 +1,4 @@
+service,snapshot,drill,result,duration_min,rpo_min,rto_min
+identity,2026-12-01T11:55Z,2026-11-25T12:00Z,pass,20,15,30
+booking,2026-12-01T11:56Z,2026-11-25T12:00Z,pass,25,15,30
+check-in,2026-12-01T11:52Z,2026-11-25T12:00Z,pass,30,15,45
