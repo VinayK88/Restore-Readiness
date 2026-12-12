@@ -1,6 +1,52 @@
 # Restore Readiness
 
-Compare backup freshness and restore drill evidence with recovery objectives.
+Estimate which services lose recovery headroom when restoration starts late.
+
+![Snapshot age vs. restore time and sensitivity across five settings](scenario.svg)
+
+[Dashboard build and tests](https://github.com/VinayK88/Restore-Readiness/actions/workflows/tests.yml) · [Analysis](studio.py) · [Scenario tests](test_studio.py) · [CSV format](sample.csv)
+
+## What happens when responders lose 30 minutes before a restore?
+
+Across 144 services, adding 30 minutes raises the count outside policy from **101 to 124**. The 12 failed drills already counted as risks and have no measured successful restore time.
+
+These results come from a seeded synthetic dataset as of December 1, 2026 at noon UTC. The model runs locally with Python 3.11+ and the standard library.
+
+## Explore the scenarios
+
+```sh
+git clone https://github.com/VinayK88/Restore-Readiness.git
+cd Restore-Readiness
+python3 studio.py > dashboard.html
+```
+
+Open **dashboard.html** in a browser. Select a setting under **Additional restore delay**, filter the table by status, then select **Inspect** for the evidence. Export filtered JSON includes all matching pages. The chart and headline numbers always describe the full scenario.
+
+You can also download **Restore-Readiness-demo** from a successful GitHub Actions run while the artifact is available. Extract the archive before opening the dashboard.
+
+### Method and assumptions
+
+Divide snapshot age by RPO and adjusted successful restore time by RTO. Ratios above one exceed the objective. The queue also checks for drill evidence older than 90 days. The added delay models a common response bottleneck. It does not model service dependencies or concurrent recovery contention.
+
+Ratios above 200% are clipped on the chart. Evidence retains the full values. A simulated pass does not demonstrate recoverability.
+
+### Reproduce or replace the dataset
+
+```sh
+python3 studio.py --format csv > demo.csv
+python3 studio.py demo.csv --as-of 2026-12-01T12:00:00Z > replay.html
+python3 studio.py --format json > scenarios.json
+python3 figure.py > scenario.svg
+python3 -m unittest discover -v
+```
+
+For a local export, substitute its filename and actual cutoff. The dashboard embeds evidence for all five settings, even when filters hide rows. Keep real reports private. For large inputs, start with a bounded cohort because the browser loads all scenarios into memory.
+
+---
+
+## Single-snapshot CLI
+
+The smaller [sample.csv](sample.csv) below is a separate worked example for checking individual decisions by hand.
 
 ![Minutes beyond snapshot age limit. Synthetic data from the included CSV.](preview.svg)
 
@@ -18,11 +64,9 @@ Compare backup freshness and restore drill evidence with recovery objectives.
 
 A zero margin meets the objective exactly. A passing drill can still violate the time objective.
 
-## Run it locally
+### Run the snapshot report
 
 ```sh
-git clone https://github.com/VinayK88/Restore-Readiness.git
-cd Restore-Readiness
 python3 restore_readiness.py --format html > report.html
 ```
 
@@ -54,7 +98,7 @@ python3 restore_readiness.py /path/to/export.csv --as-of 2026-12-01T12:00:00Z --
 
 Keep real exports and reports private. HTML contains the evidence even when a row is filtered out. The tool only reads supplied records. Verify findings with the responsible team before acting.
 
-## Reproduce the visual
+### Reproduce the snapshot visual
 
 ```sh
 python3 -m unittest discover -v
