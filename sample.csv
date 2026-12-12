@@ -1,0 +1,4 @@
+service,snapshot,drill,result,duration_min,rpo_min,rto_min
+billing,2026-12-01T11:10Z,2026-11-21T12:00Z,pass,35,60,30
+ledger,2026-12-01T08:00Z,2026-08-01T12:00Z,fail,80,120,90
+portal,2026-12-01T11:00Z,2026-11-20T12:00Z,pass,60,60,60
