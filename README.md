@@ -6,6 +6,32 @@ Estimate which services lose recovery headroom when restoration starts late.
 
 [Dashboard build and tests](https://github.com/VinayK88/Restore-Readiness/actions/workflows/tests.yml) · [Analysis](studio.py) · [Scenario tests](test_studio.py) · [CSV format](sample.csv)
 
+## Dependency-aware recovery under shared disruption
+
+Among **117 modeled services**, isolated restore times miss their deadlines in **36.00%** of service-trials. With prerequisite waits, the same draws miss **68.08%**. Another **27 services** have failed or blocked evidence.
+
+**Synthetic benchmark** · [Methods](analysis_engine.py) · [Results](metrics.json) · [Verification](test_benchmark.py)
+
+The demo links 144 services in 36 four-service dependency graphs. Across 1,000 paired trials, a 45-minute shared delay occurs with probability 0.12. Each successful drill supplies the median of a lognormal duration with log standard deviation 0.22. Independent branches run in parallel and a dependent starts after its last prerequisite finishes. Inspect each service’s p95 and counts of which dependency finished last.
+
+The trial distribution is illustrative. The model assumes unlimited parallel workers and evaluates RTO only. A failed prerequisite blocks all downstream estimates. The same modeled cohort and draws are used for both rates.
+
+<details>
+<summary>Reproduce the comparison or test a different scenario</summary>
+
+Run from the repository root with Python 3.11 or newer.
+
+```sh
+python3 benchmark.py --format input > experiment.json
+python3 benchmark.py experiment.json > evidence.json
+python3 benchmark.py experiment.json --format html > evaluation.html
+python3 -m unittest discover -v
+```
+
+Edit the generated JSON to change assumptions or replace the example records. Open **evaluation.html** to filter the underlying evidence. The GitHub Actions demo archive includes both this report and the original interactive dashboard. Only synthetic inputs belong in public artifacts.
+
+</details>
+
 ## What happens when responders lose 30 minutes before a restore?
 
 Across 144 services, adding 30 minutes raises the count outside policy from **101 to 124**. The 12 failed drills already counted as risks and have no measured successful restore time.
