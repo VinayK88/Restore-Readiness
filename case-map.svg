@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 336" width="1100" height="336" role="img" aria-labelledby="heading description">
+<title id="heading">Check-in recovery takes 55 minutes</title><desc id="description">Identity and booking recover in parallel. Check-in starts at minute 25 and misses its target by ten minutes.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1100" height="336" rx="20" fill="#f3f7fc"/>
+<rect x="0" y="0" width="1100" height="80" rx="20" fill="#10223c"/>
+<rect x="0" y="56" width="1100" height="24" rx="0" fill="#10223c"/>
+<text x="30" y="50" font-weight="700" font-size="27" fill="#ffffff" text-anchor="start">Check-in recovery takes 55 minutes</text>
+<text x="1070" y="48" font-weight="600" font-size="18" fill="#c5d6ec" text-anchor="end">FICTIONAL CASE   /   RTO  45 MIN</text>
+<path d="M200 132L200 276" stroke="#d4dfec" stroke-width="2"/>
+<text x="200" y="118" font-weight="700" font-size="17" fill="#465f78" text-anchor="middle">0</text>
+<path d="M340 132L340 276" stroke="#d4dfec" stroke-width="2"/>
+<text x="340" y="118" font-weight="700" font-size="17" fill="#465f78" text-anchor="middle">10</text>
+<path d="M480 132L480 276" stroke="#d4dfec" stroke-width="2"/>
+<text x="480" y="118" font-weight="700" font-size="17" fill="#465f78" text-anchor="middle">20</text>
+<path d="M550 132L550 276" stroke="#d4dfec" stroke-width="2"/>
+<text x="550" y="118" font-weight="700" font-size="17" fill="#465f78" text-anchor="middle">25</text>
+<path d="M620 132L620 276" stroke="#d4dfec" stroke-width="2"/>
+<text x="620" y="118" font-weight="700" font-size="17" fill="#465f78" text-anchor="middle">30</text>
+<path d="M760 132L760 276" stroke="#d4dfec" stroke-width="2"/>
+<text x="760" y="118" font-weight="700" font-size="17" fill="#465f78" text-anchor="middle">40</text>
+<path d="M830 132L830 276" stroke="#d4dfec" stroke-width="2"/>
+<text x="830" y="118" font-weight="700" font-size="17" fill="#b6273a" text-anchor="middle">45</text>
+<path d="M900 132L900 276" stroke="#d4dfec" stroke-width="2"/>
+<text x="900" y="118" font-weight="700" font-size="17" fill="#465f78" text-anchor="middle">50</text>
+<path d="M1040 132L1040 276" stroke="#d4dfec" stroke-width="2"/>
+<text x="1040" y="118" font-weight="700" font-size="17" fill="#465f78" text-anchor="middle">60</text>
+<text x="30" y="163" font-weight="700" font-size="20" fill="#10223c" text-anchor="start">Identity</text>
+<rect x="200" y="138" width="280" height="36" rx="6" fill="#006d8b"/>
+<text x="216" y="162" font-weight="700" font-size="18" fill="#ffffff" text-anchor="start">20 min</text>
+<text x="30" y="213" font-weight="700" font-size="20" fill="#10223c" text-anchor="start">Booking</text>
+<rect x="200" y="188" width="350" height="36" rx="6" fill="#006d8b"/>
+<text x="216" y="212" font-weight="700" font-size="18" fill="#ffffff" text-anchor="start">25 min</text>
+<text x="30" y="263" font-weight="700" font-size="20" fill="#10223c" text-anchor="start">Check-in</text>
+<rect x="550" y="238" width="420" height="36" rx="6" fill="#006d8b"/>
+<rect x="830" y="238" width="140" height="36" rx="5" fill="#b6273a"/>
+<text x="900" y="262" font-weight="700" font-size="17" fill="#ffffff" text-anchor="middle">10 late</text>
+<text x="566" y="262" font-weight="700" font-size="18" fill="#ffffff" text-anchor="start">30 min</text>
+<path d="M830 128L830 283" stroke="#b6273a" stroke-width="3"/>
+<text x="30" y="311" font-weight="500" font-size="19" fill="#10223c" text-anchor="start">Booking finishes last at minute 25. Only 20 minutes remain for a 30-minute restore.</text>
+</g></svg>
